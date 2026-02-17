@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #FBF7F2;
+  --color-bg-secondary: #F5EFE6;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #FAF6F0;
+  --color-text-primary: #2C2218;
+  --color-text-secondary: #6B5D4F;
+  --color-text-muted: #A39585;
+  --color-accent: #C4654A;
+  --color-accent-light: #D4886F;
+  --color-accent-glow: rgba(196, 101, 74, 0.12);
+  --color-border: rgba(44, 34, 24, 0.08);
+  --color-border-hover: rgba(44, 34, 24, 0.14);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* --- Base resets --- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Keyframes --- */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(0.6); }
+}
+
+/* --- Score circle animation --- */
+.score-circle {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 88;
+  stroke-linecap: round;
+}
