@@ -95,9 +95,9 @@ export default function TrustEngine() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center gap-0.5">
-                  <span className="text-[2.5rem] font-bold text-accent">8.7</span>
-                  <span className="text-base text-text-muted self-end pb-2">/ 10</span>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-[2.5rem] font-bold text-accent leading-none">8.7</span>
+                  <span className="text-sm text-text-muted mt-1">/ 10</span>
                 </div>
               </div>
               <p className="text-[0.85rem] text-text-secondary mb-6 tracking-[0.05em] uppercase">Trust Score</p>

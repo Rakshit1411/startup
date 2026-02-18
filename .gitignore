@@ -1,0 +1,13 @@
+*/.env
+*/node_modules
+*/dist
+*/build
+*/.next
+*/.nuxt
+*/.vite
+*/.react-native
+*/.react-native-windows
+*/.react-native-macos
+*/.react-native-ios
+*/.react-native-android
+*/.react-native-web

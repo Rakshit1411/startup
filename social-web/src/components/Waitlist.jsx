@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useInView } from '../hooks/useInView'
+import { supabase } from '../lib/supabase'
 
 export default function Waitlist() {
   const [fname, setFname] = useState('')
@@ -7,15 +8,39 @@ export default function Waitlist() {
   const [city, setCity] = useState('')
   const [linkedin, setLinkedin] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
 
   const [eyebrowRef, eyebrowVisible] = useInView()
   const [titleRef, titleVisible] = useInView()
   const [subtitleRef, subtitleVisible] = useInView()
   const [formRef, formVisible] = useInView()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Waitlist submission:', { fname, email, city, linkedin })
+    setLoading(true)
+    setError(null)
+
+    const { error: insertError } = await supabase
+      .from('waitlist')
+      .insert({ fname, email, city, linkedin: linkedin || null })
+
+    setLoading(false)
+
+    if (insertError) {
+      console.error('Supabase insert error:', insertError)
+      if (insertError.code === '42P01') {
+        setError('Waitlist table not found. Please create it in your Supabase dashboard.')
+      } else if (insertError.code === '42501' || insertError.message?.includes('row-level security')) {
+        setError('Permission denied. Please enable INSERT for anon users on the waitlist table.')
+      } else if (insertError.code === '23505') {
+        setError('This email is already on the waitlist!')
+      } else {
+        setError(insertError.message || 'Something went wrong. Please try again.')
+      }
+      return
+    }
+
     setSubmitted(true)
   }
 
@@ -98,11 +123,15 @@ export default function Waitlist() {
                   className={inputClass}
                 />
               </div>
+              {error && (
+                <p className="text-red-400 text-[0.85rem]">{error}</p>
+              )}
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center py-3.5 px-8 rounded-full text-[0.95rem] font-medium bg-gradient-to-br from-accent to-accent-light text-white hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(196,101,74,0.25)] transition-all duration-300 cursor-pointer border-none"
+                disabled={loading}
+                className="w-full inline-flex items-center justify-center py-3.5 px-8 rounded-full text-[0.95rem] font-medium bg-gradient-to-br from-accent to-accent-light text-white hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(196,101,74,0.25)] transition-all duration-300 cursor-pointer border-none disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
               >
-                Request Early Access
+                {loading ? 'Submitting…' : 'Request Early Access'}
               </button>
               <p className="text-[0.78rem] text-text-muted mt-2">
                 By requesting access you agree to our verification process. We'll never sell your data.
